@@ -1,0 +1,40 @@
+@font-face{font-family:Retsuden;src:url(./fonts/RetsudenDisplay.woff2) format('woff2');font-weight:820;font-display:block}
+@font-face{font-family:Dot;src:url(./fonts/DotGothic16-Regular.woff2) format('woff2');font-display:block}
+/* 小さい字でも「！」の軸と点が離れて見えるよう、題字の太い字形を使う。 */
+@font-face{font-family:Dot;src:url(./fonts/RetsudenDisplay.woff2) format('woff2');font-display:block;unicode-range:U+FF01}
+*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;height:100vh;height:100dvh;display:grid;place-items:center;overflow:hidden;background:repeating-linear-gradient(135deg,#120f2a 0 6px,#171331 6px 12px);color:white;font:16px Dot,sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+main{position:relative;overflow:hidden;box-shadow:0 0 0 3px #080820,0 0 0 5px #433664,0 0 60px #060513;background:#171335;isolation:isolate}
+canvas,#buttons,#load{position:absolute;inset:0;width:100%;height:100%}
+#buttons{pointer-events:none}
+button{pointer-events:auto;position:absolute;background:none;cursor:pointer;outline:none;border:none;padding:0}
+button:focus-visible{outline:3px dashed white;outline-offset:-3px}
+button:hover{background:#fff1}
+button:active{background:#ffc45044}
+#load{display:grid;place-items:center;background:#100e29;color:#ffe17e;letter-spacing:2px}
+.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+#sharePanel{width:min(430px,96vw);max-width:96vw;max-height:96dvh;padding:12px;color:#fffbea;background:#211942;border:3px solid #ffde68;overflow:auto;overscroll-behavior:contain;box-shadow:0 8px 0 #130e30;font:16px Dot,sans-serif}
+#sharePanel::backdrop{background:#0d0928db}
+#sharePanel,#sharePanel *{touch-action:pan-y}
+#sharePanel header,.shareActions{display:flex;gap:6px;align-items:center;justify-content:space-between}
+#sharePanel h2{font-size:21px;margin:0;color:#ffe25d}
+#sharePanel button,#sharePanel a{position:static;display:block;padding:8px 4px;text-align:center;border:2px solid #9290cb;background:#383364;color:white;font:15px Dot,sans-serif;line-height:1.5;text-decoration:none;min-width:62px;min-height:42px;cursor:pointer}
+#sharePanel [hidden]{display:none}
+#sharePanel .shareActions>*{flex:1}
+#sharePanel :is(button,a):focus-visible{outline:2px dashed gold}
+#sharePanel :is(button,a):active{background:#81549b}
+#sharePanel #shareFile{width:100%;background:#c51c43;border-color:#ffe05e;margin-bottom:7px;font-size:18px}
+#sharePanel #saveImage{border-color:#74f3ff;color:#b9fcff}
+#sharePanel #saveImage:not([href]){opacity:.5;pointer-events:none}
+#sharePanel #postX{background:#121026}
+#sharePreview{display:block;width:min(100%,33dvh);min-width:140px;aspect-ratio:4/5;margin:7px auto;user-select:auto;-webkit-user-select:auto;-webkit-touch-callout:default;touch-action:auto}
+#shareBody{width:100%;height:7.5em;resize:none;display:block;user-select:text;-webkit-user-select:text;font:15px/1.27 system-ui,sans-serif;padding:6px;background:#15122e;color:white;border:1px solid #716aa3;margin:8px auto}
+#shareMessage{margin:7px 0 0;font:13px/1.4 system-ui,sans-serif;color:#fff7c4;text-align:center}
+@media(max-width:360px){#sharePanel button,#sharePanel a{font-size:13px}}
+@media(max-height:660px){#sharePanel{padding:7px}#sharePreview{width:25dvh;min-width:110px}#shareBody{font:14px/1.25 system-ui,sans-serif}#sharePanel #shareFile{font-size:16px}}
+@media(max-height:480px) and (min-width:560px){
+ #sharePanel{width:min(680px,96vw)}
+ #sharePreview{float:left;width:min(32%,55dvh);margin:8px 14px 0 0}
+ #sharePanel #shareBody,#sharePanel #shareFile{width:calc(68% - 14px);margin-left:auto;margin-right:0}
+ #shareMessage{margin-left:34%}
+}
